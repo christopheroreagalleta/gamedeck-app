@@ -61,6 +61,7 @@ const I18N = {
     catRacing: "Carreras / Deportes",
     optPlanActive: "Activos (sin Ignorar)",
     optPlanBase: "Finalizar base",
+    optPlanReplay: "Rejugable / Arcade",
     optPlanNone: "Sin plan (-)",
     optPlanIgnore: "Ignorar",
     optPending: "Pendiente",
@@ -108,6 +109,10 @@ const I18N = {
     moodTitle: 'Selector "Cero Culpa" · ¿Qué se te antoja hoy?',
     moodDesc: "Elige tu género, jugador y tiempo disponible. Si no te decides, gira la ruleta.",
     moodOnlyBase: 'Solo marcados como "Finalizar base"',
+    lblMoodMode: "Incluir",
+    moodModeAll: "Pendientes + Rejugables",
+    moodModePending: "Solo Pendientes",
+    moodModeReplay: "Solo Rejugables / Arcade",
     moodSurprise: "🎲 ¡Sorpréndeme!",
     moodEmpty: "No hay juegos que coincidan con ese filtro. Prueba ampliar tu búsqueda.",
     moodPickBadge: "🎲 Recomendado para hoy",
@@ -311,6 +316,7 @@ const I18N = {
     catRacing: "Racing / Sports",
     optPlanActive: "Active (excl. Ignore)",
     optPlanBase: "Finish base",
+    optPlanReplay: "Replayable / Arcade",
     optPlanNone: "No plan (-)",
     optPlanIgnore: "Ignore",
     optPending: "Pending",
@@ -358,6 +364,10 @@ const I18N = {
     moodTitle: '"Zero Guilt" Picker · What are you in the mood for?',
     moodDesc: "Pick your genre, player, and available time. Can't decide? Spin the wheel.",
     moodOnlyBase: 'Only tagged "Finish base"',
+    lblMoodMode: "Include",
+    moodModeAll: "Pending + Replayable",
+    moodModePending: "Pending Only",
+    moodModeReplay: "Replayable / Arcade Only",
     moodSurprise: "🎲 Surprise me!",
     moodEmpty: "No games match that filter. Try broadening your search.",
     moodPickBadge: "🎲 Picked for today",
@@ -561,6 +571,7 @@ const I18N = {
     catRacing: "Corrida / Esportes",
     optPlanActive: "Ativos (sem Ignorar)",
     optPlanBase: "Finalizar base",
+    optPlanReplay: "Rejogável / Arcade",
     optPlanNone: "Sem plano (-)",
     optPlanIgnore: "Ignorar",
     optPending: "Pendente",
@@ -608,6 +619,10 @@ const I18N = {
     moodTitle: 'Seletor "Zero Culpa" · O que jogar hoje?',
     moodDesc: "Escolha o gênero, jogador e tempo disponível. Na dúvida, gire a roleta.",
     moodOnlyBase: 'Somente marcados como "Finalizar base"',
+    lblMoodMode: "Incluir",
+    moodModeAll: "Pendentes + Rejogáveis",
+    moodModePending: "Somente Pendentes",
+    moodModeReplay: "Somente Rejogáveis / Arcade",
     moodSurprise: "🎲 Surpreenda-me!",
     moodEmpty: "Nenhum jogo corresponde a esse filtro. Tente ampliar a busca.",
     moodPickBadge: "🎲 Recomendado para hoje",
@@ -775,6 +790,7 @@ const SHEET_VALUE_I18N = {
   "Pendiente": "optPending",
   "Terminado": "optFinished",
   "Finalizar base": "optPlanBase",
+  "Rejugable": "optPlanReplay",
   "Ignorar": "optPlanIgnore",
   "-": "optPlanNone",
   "Otro": "optOther",
@@ -971,11 +987,11 @@ function inferCategory(nombre) {
   const n = (nombre || "").toLowerCase();
   if (/resident evil|alien|dead island|back 4 blood|metro 2033|prey|phantaruk|flame in the flood|vermintide/.test(n)) return "Terror / Survival";
   if (/street fighter|marvel vs|killer instinct|kirby clash|shovel knight showdown|phantom dust/.test(n)) return "Lucha / Peleas";
-  if (/forza|motogp|mx unleashed|mx vs|hydro thunder|slipstream|space ribbon|moto delivery|swos|olimpicos|harms way/.test(n)) return "Carreras / Deportes";
+  if (/forza|motogp|mx unleashed|mx vs|hydro thunder|slipstream|space ribbon|moto delivery|swos|olimpicos|harms way|ea sports fc/.test(n)) return "Carreras / Deportes";
   if (/xenoblade|metaphor|shin megami|tokyo mirage|dragon quest|pokemon|pokémon|final fantasy|witcher|cyberpunk|fallout|starfield|monster hunter|like a dragon: infinite|omori|child of light|cat quest|sacred|too human|jade empire/.test(n)) return "RPG";
   if (/hollow knight|silksong|metroid dread|castlevania: symphony|afterimage|donkey kong|kirby and the forgotten|sonic|rayman|klonoa|meat boy|yooka|rogue legacy|splosion|runner|woodle|insanely twisted|dinnho/.test(n)) return "Plataformas / Metroidvania";
-  if (/halo|doom|titanfall|wolfenstein|deep rock|helldivers|battlefront|squadrons|splatoon|metroid prime|space marine|cuphead|risk of rain|gungeon|vampire survivors|ikaruga|radiant silvergun|ace combat|panzer dragoon|crimson dragon|space invaders|daemon x|orcs must die|star fox|starlink|chorus|robonauts|inferno|dark void|lost planet/.test(n)) return "Shooter / Arcade";
-  if (/animal crossing|tomodachi|overcooked|party animals|just dance|viva piñata|puyo|pikmin|rabbids|graveyard|pokopia|ludo|talisman|game of life|rhythm heaven|suicide guy|gardens between|not not|scribblenauts|thrillville|outpost|band of bugs|ilomilo|the maw|sponge-bob|spongebob|\btorn\b|doritos|crawl/.test(n)) return "Party / Casual / Sim";
+  if (/halo|doom|titanfall|wolfenstein|deep rock|helldivers|battlefront|squadrons|splatoon|metroid prime|space marine|cuphead|risk of rain|gungeon|vampire survivors|ikaruga|radiant silvergun|ace combat|panzer dragoon|crimson dragon|space invaders|daemon x|orcs must die|star fox|starlink|chorus|robonauts|inferno|dark void|lost planet|gears of war|mecha break|redfall|marathon|metal slug/.test(n)) return "Shooter / Arcade";
+  if (/animal crossing|tomodachi|overcooked|party animals|just dance|viva piñata|puyo|pikmin|rabbids|graveyard|pokopia|ludo|talisman|game of life|rhythm heaven|suicide guy|gardens between|not not|scribblenauts|thrillville|outpost|band of bugs|ilomilo|the maw|sponge-bob|spongebob|\btorn\b|doritos|crawl|moving out/.test(n)) return "Party / Casual / Sim";
   if (/zelda|assassin|batman|hogwarts|crackdown|just cause|saints row|sea of thieves|hitman|okami|luigi|lego|tell me why|turnip|dave the diver|aer|recore|hydrophobia|port royale|conker/.test(n)) return "Aventura / Mundo Abierto";
   return "Acción / Hack & Slash";
 }
@@ -1346,10 +1362,16 @@ function getMoodFiltered() {
   const consoleVal = $("moodConsole").value;
   const cat = $("moodCategory").value;
   const time = $("moodTime").value;
+  const mode = $("moodMode")?.value || "ALL";
   const onlyBase = $("moodOnlyBase").checked;
 
   return state.juegos.filter((g) => {
-    if (g.estatus === "Terminado" || g.planes === "Ignorar") return false;
+    if (g.planes === "Ignorar") return false;
+    const isDone = g.estatus === "Terminado";
+    const isReplay = g.planes === "Rejugable";
+    if (mode === "REPLAY" && !isReplay) return false;
+    if (mode === "PENDING" && isDone) return false;
+    if (mode === "ALL" && isDone && !isReplay) return false;
     if (player !== "ALL" && g.propietario !== player) return false;
     if (consoleVal !== "ALL" && g.consola !== consoleVal) return false;
     if (cat !== "ALL" && getEffectiveCategory(g) !== cat) return false;
@@ -1363,10 +1385,17 @@ function getMoodFiltered() {
 }
 
 function renderMood() {
-  const list = getMoodFiltered();
+  const list = getMoodFiltered().slice().sort((a, b) => {
+    const rDiff = (b.calificacion || 0) - (a.calificacion || 0);
+    if (rDiff !== 0) return rDiff;
+    const pScore = (g) => (g.planes === "Rejugable" ? 2 : g.planes === "Finalizar base" ? 1 : 0);
+    const pDiff = pScore(b) - pScore(a);
+    if (pDiff !== 0) return pDiff;
+    return (a.row || 0) - (b.row || 0);
+  });
   const grid = $("moodResults");
   grid.className = state.nfcView ? "nfc-grid" : "games-grid";
-  grid.innerHTML = list.slice(0, 24).map(state.nfcView ? renderNfcCard : renderGameCard).join("") ||
+  grid.innerHTML = list.slice(0, 100).map(state.nfcView ? renderNfcCard : renderGameCard).join("") ||
     `<div class="card"><p class="muted">${t("moodEmpty")}</p></div>`;
 }
 
@@ -2171,7 +2200,7 @@ $("btnDashReset")?.addEventListener("click", () => {
   renderDashboard();
 });
 
-["moodPlayer", "moodConsole", "moodCategory", "moodTime", "moodOnlyBase"].forEach((id) =>
+["moodPlayer", "moodConsole", "moodCategory", "moodTime", "moodMode", "moodOnlyBase"].forEach((id) =>
   $(id)?.addEventListener("change", renderMood)
 );
 $("btnPickRandom")?.addEventListener("click", pickRandomMood);

@@ -128,6 +128,7 @@
                   <option value="ALL" data-i18n="optAllMale">Todos</option>
                   <option value="ACTIVE" data-i18n="optPlanActive">Activos (sin Ignorar)</option>
                   <option value="Finalizar base" data-i18n="optPlanBase">Finalizar base</option>
+                  <option value="Rejugable" data-i18n="optPlanReplay">Rejugable / Arcade</option>
                   <option value="-" data-i18n="optPlanNone">Sin plan (-)</option>
                   <option value="Ignorar" data-i18n="optPlanIgnore">Ignorar</option>
                 </select>
@@ -234,6 +235,14 @@
                 <option value="LONG" data-i18n="optTimeLong">Largo (+25 hrs)</option>
               </select>
             </label>
+            <label>
+              <span data-i18n="lblMoodMode">Incluir</span>
+              <select id="moodMode">
+                <option value="ALL" data-i18n="moodModeAll">Pendientes + Rejugables</option>
+                <option value="PENDING" data-i18n="moodModePending">Solo Pendientes</option>
+                <option value="REPLAY" data-i18n="moodModeReplay">Solo Rejugables / Arcade</option>
+              </select>
+            </label>
           </div>
 
           <div class="mood-actions">
@@ -312,6 +321,7 @@
                 <select id="filterPlan">
                   <option value="ALL" data-i18n="optAllMale">Todos</option>
                   <option value="Finalizar base" data-i18n="optPlanBase">Finalizar base</option>
+                  <option value="Rejugable" data-i18n="optPlanReplay">Rejugable / Arcade</option>
                   <option value="-" data-i18n="optPlanNone">Sin plan (-)</option>
                   <option value="Ignorar" data-i18n="optPlanIgnore">Ignorar</option>
                 </select>
@@ -540,6 +550,7 @@
               <select id="editPlanes">
                 <option value="-" data-i18n="optPlanNone">Sin plan (-)</option>
                 <option value="Finalizar base" data-i18n="optPlanBase">Finalizar base</option>
+                <option value="Rejugable" data-i18n="optPlanReplay">Rejugable / Arcade</option>
                 <option value="Ignorar" data-i18n="optPlanIgnore">Ignorar</option>
               </select>
             </label>
@@ -652,6 +663,7 @@
             <span data-i18n="lblPlan">Plan</span>
             <select id="newPlanes">
               <option value="Finalizar base" data-i18n="optPlanBase">Finalizar base</option>
+              <option value="Rejugable" data-i18n="optPlanReplay">Rejugable / Arcade</option>
               <option value="-" data-i18n="optPlanNone">Sin plan (-)</option>
               <option value="Ignorar" data-i18n="optPlanIgnore">Ignorar</option>
             </select>
