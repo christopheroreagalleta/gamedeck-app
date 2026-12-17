@@ -2789,7 +2789,7 @@ async function loadGsCode() {
   if (gsCodeCache) return gsCodeCache;
   const urls = [
     "apps-script/Code.gs",
-    "https://raw.githubusercontent.com/christopherorea/gamedeck-app/main/apps-script/Code.gs",
+    "https://raw.githubusercontent.com/christopheroreagalleta/gamedeck-app/main/apps-script/Code.gs",
   ];
   for (const u of urls) {
     try {
