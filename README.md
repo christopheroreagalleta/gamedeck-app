@@ -7,7 +7,7 @@
 **A 100% stateless, zero-backend phygital backlog manager that turns your digital game library into collectible 3D `NTAG215` NFC cards — powered by your own Google Sheet.**
 
 [![Live App](https://img.shields.io/badge/Live_App-mygamedeck.com-6366f1?style=for-the-badge)](https://mygamedeck.com/)
-[![Showcase](https://img.shields.io/badge/Showcase-Landing_Page-22d3ee?style=for-the-badge)](https://mygamedeck.com/landing.html)
+[![Showcase](https://img.shields.io/badge/Showcase-Landing_Page-22d3ee?style=for-the-badge)](https://mygamedeck.com/landing/)
 [![Excel Template](https://img.shields.io/badge/Template-.xlsx-10b981?style=for-the-badge)](https://mygamedeck.com/assets/GameDeck_Template.xlsx)
 
 <img src="assets/showcase/banner-phygital.jpg" alt="GameDeck Phygital Ecosystem" width="820" />
@@ -118,7 +118,7 @@ gamedeck-app/
 ├── index.html                  # Main SPA shell & modals
 ├── app.js                      # State, Sheets sync, 3D cards, QR, i18n (ES/EN/PT)
 ├── styles.css                  # Dark theme, 3D holographic cards, mobile bottom-sheets
-├── landing.html                # Phygital showcase & Google Form order modal
+├── landing/index.html          # Phygital showcase (/landing) & Google Form order modal
 ├── landing.js                  # Interactive 3D deck showcase & landing i18n
 ├── qrcode.js                   # Local client-side QR generator (MIT)
 ├── manifest.json / icon.svg    # PWA metadata & vector icon
