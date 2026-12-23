@@ -2895,10 +2895,10 @@ function openOrderModal(singleId = "") {
 }
 
 $("btnOrderDeck")?.addEventListener("click", () => {
-  window.open("landing.html", "_blank", "noopener");
+  window.open("landing/", "_blank", "noopener");
 });
 $("btnOrderSingleCard")?.addEventListener("click", () => {
-  window.open("landing.html", "_blank", "noopener");
+  window.open("landing/", "_blank", "noopener");
 });
 $("orderScope")?.addEventListener("change", updateOrderPreview);
 $("orderNotes")?.addEventListener("input", updateOrderPreview);
