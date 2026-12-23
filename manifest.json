@@ -1,6 +1,6 @@
 {
-  "name": "GameDeck Hub",
-  "short_name": "GameDeck",
+  "name": "MyGameDeck",
+  "short_name": "MyGameDeck",
   "description": "Backlog Phygital, Tarjetas NFC 3D y Sync con Google Sheets",
   "start_url": "./",
   "display": "standalone",

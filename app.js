@@ -217,7 +217,7 @@ const I18N = {
     orderCopyBtn: "📋 Copiar pedido",
     orderCopied: "Resumen del pedido copiado ✓",
     orderFormToast: "Resumen copiado ✓ Pégalo en el formulario",
-    orderMailSubject: "Solicitud de Tarjetas NFC GameDeck",
+    orderMailSubject: "Solicitud de Tarjetas NFC MyGameDeck",
     orderNoGames: "No hay juegos en la selección actual.",
     guideTitle: "Guía rápida: conecta tu Google Sheet",
     safeTitle: "🛡️ ¿Es seguro? Sí, y puedes comprobarlo",
@@ -248,7 +248,7 @@ const I18N = {
     platformsTitle: "Accesos rápidos a tiendas y plataformas",
     btnOpenStore: "🛒 Ver en tienda",
     openPlatform: "Abrir",
-    welcomeTitle: "Bienvenido a GameDeck Hub",
+    welcomeTitle: "Bienvenido a MyGameDeck",
     welcomeSub: "Tu backlog phygital 100% stateless conectado a Google Sheets",
     welcomeStep1Title: "Conecta tu Google Sheet",
     welcomeStep1Html: 'Abre tu hoja con pestañas <code>Juegos</code>, <code>Consolas</code> y <code>WishList</code>, pega <code>apps-script/Code.gs</code> en <em>Extensiones → Apps Script</em> y despliégalo como <strong>Aplicación web</strong> (acceso: Cualquier usuario).',
@@ -472,7 +472,7 @@ const I18N = {
     orderCopyBtn: "📋 Copy order",
     orderCopied: "Order summary copied ✓",
     orderFormToast: "Summary copied ✓ Paste it into the form",
-    orderMailSubject: "GameDeck NFC Cards Order Request",
+    orderMailSubject: "MyGameDeck NFC Cards Order Request",
     orderNoGames: "No games in the current selection.",
     guideTitle: "Quick guide: connect your Google Sheet",
     safeTitle: "🛡️ Is it safe? Yes, and you can verify it",
@@ -503,7 +503,7 @@ const I18N = {
     platformsTitle: "Quick links to stores & platforms",
     btnOpenStore: "🛒 View in store",
     openPlatform: "Open",
-    welcomeTitle: "Welcome to GameDeck Hub",
+    welcomeTitle: "Welcome to MyGameDeck",
     welcomeSub: "Your 100% stateless phygital backlog powered by Google Sheets",
     welcomeStep1Title: "Connect your Google Sheet",
     welcomeStep1Html: 'Open your Sheet with <code>Juegos</code>, <code>Consolas</code>, and <code>WishList</code> tabs, paste <code>apps-script/Code.gs</code> in <em>Extensions → Apps Script</em>, and deploy as a <strong>Web App</strong> (access: Anyone).',
@@ -727,7 +727,7 @@ const I18N = {
     orderCopyBtn: "📋 Copiar pedido",
     orderCopied: "Resumo do pedido copiado ✓",
     orderFormToast: "Resumo copiado ✓ Cole no formulário",
-    orderMailSubject: "Solicitação de Cartões NFC GameDeck",
+    orderMailSubject: "Solicitação de Cartões NFC MyGameDeck",
     orderNoGames: "Nenhum jogo na seleção atual.",
     guideTitle: "Guia rápido: conecte sua planilha Google",
     safeTitle: "🛡️ É seguro? Sim, e você pode comprovar",
@@ -758,7 +758,7 @@ const I18N = {
     platformsTitle: "Atalhos para lojas e plataformas",
     btnOpenStore: "🛒 Ver na loja",
     openPlatform: "Abrir",
-    welcomeTitle: "Bem-vindo ao GameDeck Hub",
+    welcomeTitle: "Bem-vindo ao MyGameDeck",
     welcomeSub: "Seu backlog phygital 100% stateless conectado ao Google Sheets",
     welcomeStep1Title: "Conecte seu Google Sheet",
     welcomeStep1Html: 'Abra sua planilha com as abas <code>Juegos</code>, <code>Consolas</code> e <code>WishList</code>, cole <code>apps-script/Code.gs</code> em <em>Extensões → Apps Script</em> e implante como <strong>App da Web</strong> (acesso: Qualquer pessoa).',
@@ -2771,7 +2771,7 @@ $("btnShareLink")?.addEventListener("click", async () => {
   const link = buildConfigLink();
   if (!link) return showToast(t("qrNoConn"));
   if (navigator.share) {
-    try { await navigator.share({ title: "GameDeck Hub", url: link }); } catch {}
+    try { await navigator.share({ title: "MyGameDeck", url: link }); } catch {}
   } else {
     try {
       await navigator.clipboard.writeText(link);
@@ -2865,7 +2865,7 @@ function buildOrderSummaryText() {
   const baseUrl = `${window.location.origin}${window.location.pathname}`;
   const notes = ($("orderNotes")?.value || "").trim();
   const lines = [
-    `GameDeck Hub · ${list.length} ${t("gamesLabel")} (NTAG215)`,
+    `MyGameDeck · ${list.length} ${t("gamesLabel")} (NTAG215)`,
     notes ? `${t("orderNotesLabel")}: ${notes}` : "",
     "",
     ...list.slice(0, 250).map((g) => `- ${g.id} | ${g.nombre} (${g.consola}) -> ${baseUrl}?id=${g.id}`),
