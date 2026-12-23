@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🪪 GameDeck Hub
+# 🪪 MyGameDeck
 
 > ***"Physical media isn't dead, not while I'm still alive."***
 
@@ -10,7 +10,7 @@
 [![Showcase](https://img.shields.io/badge/Showcase-Landing_Page-22d3ee?style=for-the-badge)](https://mygamedeck.com/landing/)
 [![Excel Template](https://img.shields.io/badge/Template-.xlsx-10b981?style=for-the-badge)](https://mygamedeck.com/assets/GameDeck_Template.xlsx)
 
-<img src="assets/showcase/banner-phygital.jpg" alt="GameDeck Phygital Ecosystem" width="820" />
+<img src="assets/showcase/banner-phygital.jpg" alt="MyGameDeck Phygital Ecosystem" width="820" />
 
 </div>
 
@@ -18,11 +18,11 @@
 
 ## 🧠 What is this?
 
-Digital storefronts took away the shelf, the binder, and the ritual of picking a game off a rack. **GameDeck Hub** brings it back without locking you into any proprietary server or subscription:
+Digital storefronts took away the shelf, the binder, and the ritual of picking a game off a rack. **MyGameDeck** brings it back without locking you into any proprietary server or subscription:
 
-- **Zero-server / 100% Stateless:** Pure vanilla HTML/CSS/JS hosted on GitHub Pages. No database, no user accounts, no telemetry.
+- **Zero-server / 100% Stateless:** Pure vanilla HTML/CSS/JS hosted on GitHub Pages with HTTPS enforced, SEO (`robots.txt`, `sitemap.xml`, OpenGraph/JSON-LD), and Google Tag Manager (`GTM-5GWRJS4G`).
 - **Bring Your Own Sheet (BYOS):** Your Google Sheet is your backend. You deploy a tiny Google Apps Script (`apps-script/Code.gs`) inside *your* Google account, optionally lock it with an `API_TOKEN`, and connect in 1 click.
-- **Phygital `NTAG215` NFC Cards:** Every game gets an ID (`J-001`, `J-002`, ...) and a 3D holographic card preview with a universal `GAMEDECK · PHYGITAL · NTAG215` back. Write `?id=J-001` to a physical NFC tag and tap your phone to open that game's progress instantly.
+- **Phygital `NTAG215` NFC Cards:** Every game gets an ID (`J-001`, `J-002`, ...) and a 3D holographic card preview with a universal `MYGAMEDECK · PHYGITAL · NTAG215` back. Write `?id=J-001` to a physical NFC tag and tap your phone to open that game's progress instantly.
 
 ---
 
