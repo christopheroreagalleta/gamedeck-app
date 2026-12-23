@@ -6,9 +6,9 @@
 
 **A 100% stateless, zero-backend phygital backlog manager that turns your digital game library into collectible 3D `NTAG215` NFC cards — powered by your own Google Sheet.**
 
-[![Live App](https://img.shields.io/badge/Live_App-GitHub_Pages-6366f1?style=for-the-badge)](https://christopherorea.github.io/gamedeck-app/)
-[![Showcase](https://img.shields.io/badge/Showcase-Landing_Page-22d3ee?style=for-the-badge)](https://christopherorea.github.io/gamedeck-app/landing.html)
-[![Excel Template](https://img.shields.io/badge/Template-.xlsx-10b981?style=for-the-badge)](https://christopherorea.github.io/gamedeck-app/assets/GameDeck_Template.xlsx)
+[![Live App](https://img.shields.io/badge/Live_App-mygamedeck.com-6366f1?style=for-the-badge)](https://mygamedeck.com/)
+[![Showcase](https://img.shields.io/badge/Showcase-Landing_Page-22d3ee?style=for-the-badge)](https://mygamedeck.com/landing.html)
+[![Excel Template](https://img.shields.io/badge/Template-.xlsx-10b981?style=for-the-badge)](https://mygamedeck.com/assets/GameDeck_Template.xlsx)
 
 <img src="assets/showcase/banner-phygital.jpg" alt="GameDeck Phygital Ecosystem" width="820" />
 
@@ -56,7 +56,7 @@ Google Apps Script Web Apps do not respond to CORS `OPTIONS` preflight requests.
 ## 🚀 Quick Start
 
 ### 1. Use it right now (no setup)
-Open **[GameDeck Hub](https://christopherorea.github.io/gamedeck-app/)**. Without a Web App URL, it runs in **Local Mode** using `localStorage` (with an empty `data/seed.json` template).
+Open **[GameDeck Hub](https://mygamedeck.com/)**. Without a Web App URL, it runs in **Local Mode** using `localStorage` (with an empty `data/seed.json` template).
 
 ### 2. Connect your own Google Sheet
 1. Download [`assets/GameDeck_Template.xlsx`](assets/GameDeck_Template.xlsx) and import it into Google Sheets (`File → Import → Upload`). Keep the exact tab names: `Juegos`, `Consolas`, `WishList`.
@@ -71,7 +71,7 @@ Open **[GameDeck Hub](https://christopherorea.github.io/gamedeck-app/)**. Withou
 No build step, no bundler, no `node_modules`:
 
 ```bash
-git clone https://github.com/christopherorea/gamedeck-app.git
+git clone https://github.com/christopheroreagalleta/gamedeck-app.git
 cd gamedeck-app
 python server.py
 ```
@@ -106,8 +106,8 @@ All requests check `CONFIG.API_TOKEN` when non-empty.
 
 | Parameter | Example | Behavior |
 | :--- | :--- | :--- |
-| `?id=J-042` | `https://.../gamedeck-app/?id=J-042` | Opens the 3D card & edit modal directly for `J-042` (ideal for `NTAG215` chips) |
-| `?api=...&token=...` | `https://.../gamedeck-app/?api=URL&token=KEY` | Auto-configures Google Sheets sync & saves to `localStorage` |
+| `?id=J-042` | `https://mygamedeck.com/?id=J-042` | Opens the 3D card & edit modal directly for `J-042` (ideal for `NTAG215` chips) |
+| `?api=...&token=...` | `https://mygamedeck.com/?api=URL&token=KEY` | Auto-configures Google Sheets sync & saves to `localStorage` |
 
 ---
 
