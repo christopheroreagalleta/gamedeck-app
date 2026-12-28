@@ -202,6 +202,25 @@ const I18N = {
     lblBelongsTo: "Pertenece a",
     btnSave: "Guardar",
     btnOrderDeck: "🖨️ Solicitar tarjetas",
+    btnCardPack: "📦 Exportar diseños",
+    packTitle: "📦 Exportar / Enviar Diseños (Frente y Reverso)",
+    packSub: "Genera un archivo HTML imprimible con el frente y reverso de cada tarjeta NFC, o envíate la lista.",
+    packScopeLabel: "¿Qué juegos incluir?",
+    packScopeCustom: "Lista personalizada (IDs o nombres)",
+    packCustomLabel: "Pega IDs (J-033) o nombres de juegos (uno por línea o separados por coma)",
+    packCustomPh: "J-033, J-203\nHalo Infinite\nStarfield",
+    packEmailLabel: "Correo destino (opcional, para enviarlo por email)",
+    packFitLabel: "Ajuste de portada",
+    packFitCover: "Cubrir sin deformar (cover)",
+    packFitContain: "Contenida completa (contain)",
+    packFitFill: "Estirar al cuadro (fill)",
+    packPreviewLabel: "Juegos incluidos",
+    packBtnHtml: "⬇ HTML Frente y Reverso",
+    packBtnJson: "⬇ JSON",
+    packBtnShare: "📤 Enviar / Compartir",
+    packDownloaded: "Archivo descargado ✓",
+    packShared: "Lista compartida ✓",
+    packMailSubject: "MyGameDeck · Lista de Tarjetas (Frente y Reverso)",
     btnOrderCard: "🖨️ Solicitar tarjeta",
     orderTitle: "🖨️ Solicitar Tarjetas NFC Físicas",
     orderSub: "Convierte tu Deck digital en tarjetas coleccionables NTAG215 listas para escanear.",
@@ -457,6 +476,25 @@ const I18N = {
     lblBelongsTo: "Belongs to",
     btnSave: "Save",
     btnOrderDeck: "🖨️ Order cards",
+    btnCardPack: "📦 Export designs",
+    packTitle: "📦 Export / Send Card Designs (Front & Back)",
+    packSub: "Generate a printable HTML file with the front and back of each NFC card, or send the list to yourself.",
+    packScopeLabel: "Which games to include?",
+    packScopeCustom: "Custom list (IDs or names)",
+    packCustomLabel: "Paste IDs (J-033) or game names (one per line or comma-separated)",
+    packCustomPh: "J-033, J-203\nHalo Infinite\nStarfield",
+    packEmailLabel: "Destination email (optional, for mailto)",
+    packFitLabel: "Cover fit",
+    packFitCover: "Cover without stretching (cover)",
+    packFitContain: "Contain full image (contain)",
+    packFitFill: "Stretch to frame (fill)",
+    packPreviewLabel: "Included games",
+    packBtnHtml: "⬇ HTML Front & Back",
+    packBtnJson: "⬇ JSON",
+    packBtnShare: "📤 Send / Share",
+    packDownloaded: "File downloaded ✓",
+    packShared: "List shared ✓",
+    packMailSubject: "MyGameDeck · Card Designs List (Front & Back)",
     btnOrderCard: "🖨️ Order card",
     orderTitle: "🖨️ Order Physical NFC Cards",
     orderSub: "Turn your digital Deck into collectible NTAG215 cards ready to scan.",
@@ -712,6 +750,25 @@ const I18N = {
     lblBelongsTo: "Pertence a",
     btnSave: "Salvar",
     btnOrderDeck: "🖨️ Solicitar cartões",
+    btnCardPack: "📦 Exportar designs",
+    packTitle: "📦 Exportar / Enviar Designs (Frente e Verso)",
+    packSub: "Gere um arquivo HTML imprimível com frente e verso de cada cartão NFC ou envie a lista para você.",
+    packScopeLabel: "Quais jogos incluir?",
+    packScopeCustom: "Lista personalizada (IDs ou nomes)",
+    packCustomLabel: "Cole IDs (J-033) ou nomes dos jogos (um por linha ou separados por vírgula)",
+    packCustomPh: "J-033, J-203\nHalo Infinite\nStarfield",
+    packEmailLabel: "E-mail de destino (opcional, para mailto)",
+    packFitLabel: "Ajuste da capa",
+    packFitCover: "Cobrir sem deformar (cover)",
+    packFitContain: "Conter imagem inteira (contain)",
+    packFitFill: "Esticar ao quadro (fill)",
+    packPreviewLabel: "Jogos incluídos",
+    packBtnHtml: "⬇ HTML Frente e Verso",
+    packBtnJson: "⬇ JSON",
+    packBtnShare: "📤 Enviar / Compartilhar",
+    packDownloaded: "Arquivo baixado ✓",
+    packShared: "Lista compartilhada ✓",
+    packMailSubject: "MyGameDeck · Lista de Cartões (Frente e Verso)",
     btnOrderCard: "🖨️ Solicitar cartão",
     orderTitle: "🖨️ Solicitar Cartões NFC Físicos",
     orderSub: "Transforme seu Deck digital em cartões colecionáveis NTAG215 prontos para escanear.",
@@ -1963,8 +2020,31 @@ async function createNewGame(payload) {
   showToast(`${localGame.nombre} ✓`);
 }
 
+function getGameUuid(id) {
+  const s = `gamedeck:${String(id || "").trim().toUpperCase()}`;
+  const seeds = [0x811c9dc5, 0x9e3779b9, 0x85ebca6b, 0xc2b2ae35];
+  const h = seeds.map((init, idx) => {
+    let v = init >>> 0;
+    for (let i = 0; i < s.length; i++) {
+      v ^= (s.charCodeAt(i) + idx * 31) & 0xff;
+      v = Math.imul(v, 0x01000193) >>> 0;
+    }
+    return v;
+  });
+  h[1] = (h[1] & 0xffff0fff) | 0x4000;
+  h[2] = (h[2] & 0x3fffffff) | 0x80000000;
+  const hex = h.map((x) => x.toString(16).padStart(8, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
+}
+
 function checkUrlGameParam() {
   const params = new URLSearchParams(window.location.search);
+  const uuid = params.get("uuid");
+  if (uuid) {
+    const low = uuid.trim().toLowerCase();
+    const match = state.juegos.find((g) => getGameUuid(g.id) === low);
+    if (match) return openEditModal(match.id);
+  }
   const id = params.get("id");
   if (id) openEditModal(id.toUpperCase());
 }
@@ -2461,11 +2541,12 @@ $("btnToggleNfcView")?.addEventListener("click", () => {
 
 $("btnCopyNfcUrl")?.addEventListener("click", async () => {
   const id = $("editId").value;
+  const uuid = getGameUuid(id);
   const baseUrl = `${window.location.origin}${window.location.pathname}`;
-  const nfcUrl = `${baseUrl}?id=${encodeURIComponent(id)}`;
+  const nfcUrl = `${baseUrl}?uuid=${encodeURIComponent(uuid)}`;
   try {
     await navigator.clipboard.writeText(nfcUrl);
-    showToast(`NFC URL: ?id=${id}`);
+    showToast(`NFC URL: ?uuid=${uuid.slice(0, 8)}...`);
   } catch {
     showToast(nfcUrl);
   }
@@ -2925,6 +3006,259 @@ $("orderForm")?.addEventListener("submit", async (e) => {
   }
   const mailto = `mailto:${encodeURIComponent(ORDER_CONFIG.email || "")}?subject=${encodeURIComponent(t("orderMailSubject"))}&body=${encodeURIComponent(txt)}`;
   window.location.href = mailto;
+});
+
+// ---------- Exportar / Enviar lista de diseños (Frente y Reverso) ----------
+function escapeHtmlStr(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function getCardPackGamesList() {
+  const scope = $("packScope")?.value || "ALL";
+  if (scope === "FILTERED") return getFilteredLibraryGames();
+  if (scope === "CUSTOM") {
+    const raw = ($("packCustomList")?.value || "").trim();
+    if (!raw) return [];
+    const tokens = raw.split(/[\n,;]+/).map((s) => s.trim()).filter(Boolean);
+    const seen = new Set();
+    const matched = [];
+    for (const tok of tokens) {
+      const low = tok.toLowerCase();
+      const found = state.juegos.find((g) => g.id.toLowerCase() === low)
+        || state.juegos.find((g) => (g.nombre || "").toLowerCase() === low)
+        || state.juegos.find((g) => (g.nombre || "").toLowerCase().includes(low));
+      if (found && !seen.has(found.id)) {
+        seen.add(found.id);
+        matched.push(found);
+      }
+    }
+    return matched;
+  }
+  return state.juegos;
+}
+
+function updateCardPackPreview() {
+  const scope = $("packScope")?.value || "ALL";
+  $("packCustomWrap")?.classList.toggle("hidden", scope !== "CUSTOM");
+  const list = getCardPackGamesList();
+  const box = $("packSummaryBox");
+  if (!box) return;
+  if (!list.length) {
+    box.value = t("orderNoGames");
+    return;
+  }
+  const baseUrl = `${window.location.origin}${window.location.pathname}`;
+  const lines = [
+    `MyGameDeck · ${list.length} ${t("gamesLabel")} (Frente + Reverso)`,
+    "",
+    ...list.map((g, i) => `${i + 1}. ${g.id} | ${g.nombre} (${g.consola}) -> ${baseUrl}?id=${g.id}`),
+  ];
+  box.value = lines.join("\n");
+}
+
+function openCardPackModal() {
+  updateCardPackPreview();
+  $("cardPackModal")?.classList.remove("hidden");
+}
+
+function buildCardPackHtml(list) {
+  const fit = $("packImageFit")?.value || "cover";
+  const cardsMarkup = list.map((g) => {
+    const pct = Math.round((g.completadoPct || 0) * 100);
+    const done = g.estatus === "Terminado" || pct >= 100;
+    const frameClass = getNfcFrameClass(g.consola);
+    const safeName = escapeHtmlStr(g.nombre || t("untitled"));
+    const safeConsola = escapeHtmlStr(g.consola || "");
+    const safeOwner = escapeHtmlStr(trVal(g.propietario));
+    const uuid = getGameUuid(g.id);
+    const shortUuid = uuid.slice(0, 8);
+    const artHtml = g.imagenUrl
+      ? `<img src="${escapeHtmlStr(g.imagenUrl)}" alt="${safeName}" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'nfc-art-placeholder\\'>${safeName}</div>'" />`
+      : `<div class="nfc-art-placeholder">${safeName}</div>`;
+
+    return `
+        <div class="pack-faces">
+          <div class="nfc-face nfc-face-front ${frameClass}">
+            <div class="nfc-header">
+              <span class="nfc-brand">GAMEDECK</span>
+              <span class="nfc-wave">))) NFC</span>
+            </div>
+            <div class="nfc-art">
+              ${artHtml}
+              <span class="nfc-serial-pill">${shortUuid} · ${safeConsola}</span>
+            </div>
+            <div class="nfc-footer">
+              <h3 class="nfc-title">${safeName}</h3>
+              <div class="nfc-sub">
+                <span class="nfc-sub-owner">${safeOwner} · ${Math.round(g.duracionHrs || 0)}h</span>
+                ${done ? `<span class="nfc-done-pill">✓ TERMINADO</span>` : `<span class="nfc-sub-hrs">${pct}%</span>`}
+              </div>
+              ${done ? "" : `<div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>`}
+              <div class="nfc-chip-row"><span>NTAG215</span><span class="nfc-chip-url">?uuid=${uuid}</span></div>
+            </div>
+          </div>
+
+          <div class="nfc-face nfc-face-back">
+            <div class="nfc-back-frame">
+              <div class="nfc-back-wordmark">GAMEDECK</div>
+              <div class="nfc-back-emblem">
+                <div class="nfc-back-ring ring-outer"></div>
+                <div class="nfc-back-ring ring-mid"></div>
+                <div class="nfc-back-core">
+                  <div class="nfc-back-core-inner">
+                    <span class="nfc-back-logo">GD</span>
+                    <span class="nfc-back-signal">))) NFC (((</span>
+                  </div>
+                </div>
+              </div>
+              <div class="nfc-back-tag">PHYGITAL · NTAG215</div>
+              <div class="nfc-back-wordmark inverted">GAMEDECK</div>
+            </div>
+          </div>
+        </div>
+    `;
+  }).join("\n");
+
+  return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyGameDeck · Tarjetas NFC (Frente y Reverso)</title>
+  <style>
+    @page { size: letter portrait; margin: 8mm; }
+    * { box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    body { margin:0; padding:16px; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:#fff; }
+    .pack-grid { display:flex; flex-direction:column; gap:14px; align-items:center; }
+    .pack-faces { display:flex; gap:14px; justify-content:center; break-inside:avoid; }
+    .nfc-face { width:63mm; height:88mm; border-radius:3.5mm; padding:3mm; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; border:0.75mm solid rgba(255,255,255,.28); position:relative; }
+    .nfc-frame-xbox { background:linear-gradient(155deg,#0b2914 0%,#107c10 48%,#07190c 100%); border-color:rgba(74,222,128,.45); }
+    .nfc-frame-switch { background:linear-gradient(155deg,#3b080e 0%,#d90429 48%,#1d0407 100%); border-color:rgba(248,113,113,.45); }
+    .nfc-frame-2ds { background:linear-gradient(155deg,#17153b 0%,#4338ca 48%,#0d0c24 100%); border-color:rgba(129,140,248,.45); }
+    .nfc-frame-default { background:linear-gradient(155deg,#151c2c 0%,#334155 48%,#0b0e14 100%); }
+    .nfc-header { display:flex; justify-content:space-between; align-items:center; padding:2px 4px; }
+    .nfc-brand { font-size:.66rem; font-weight:800; letter-spacing:.12em; color:rgba(255,255,255,.92); }
+    .nfc-wave { font-size:.66rem; font-weight:700; color:#67e8f9; background:rgba(11,14,20,.6); padding:2px 7px; border-radius:999px; border:1px solid rgba(103,232,249,.35); }
+    .nfc-art { position:relative; flex:1; margin:7px 0; border-radius:11px; overflow:hidden; border:1px solid rgba(255,255,255,.2); background:rgba(11,14,20,.65); display:flex; align-items:center; justify-content:center; }
+    .nfc-art img { width:100%; height:100%; object-fit:${fit}; display:block; }
+    .nfc-art-placeholder { text-align:center; padding:10px; font-weight:800; font-size:.9rem; color:rgba(255,255,255,.85); }
+    .nfc-done-pill { background:rgba(16,185,129,.22); color:#6ee7b7; border:1px solid rgba(52,211,153,.45); font-size:.6rem; font-weight:800; letter-spacing:.06em; padding:1px 6px; border-radius:999px; text-transform:uppercase; }
+    .nfc-serial-pill { position:absolute; bottom:6px; left:6px; background:rgba(11,14,20,.84); color:#fff; font-family:ui-monospace,monospace; font-size:.66rem; font-weight:700; padding:2px 7px; border-radius:6px; border:1px solid rgba(255,255,255,.2); }
+    .nfc-footer { background:rgba(11,14,20,.78); border:1px solid rgba(255,255,255,.14); border-radius:11px; padding:8px 9px; display:flex; flex-direction:column; gap:5px; }
+    .nfc-title { margin:0; font-size:.82rem; line-height:1.2; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .nfc-sub { display:flex; justify-content:space-between; font-size:.68rem; color:#cbd5e1; }
+    .progress-track { height:5px; background:rgba(255,255,255,.14); border-radius:999px; overflow:hidden; }
+    .progress-fill { height:100%; background:linear-gradient(90deg,var(--primary),var(--accent)); }
+    .progress-fill.done { background:linear-gradient(90deg,#10b981,#34d399); }
+    .nfc-chip-row { display:flex; justify-content:space-between; gap:4px; font-family:ui-monospace,monospace; font-size:.52rem; color:#94a3b8; }
+    .nfc-chip-url { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .nfc-face-back { background:radial-gradient(circle at 50% 50%,#1e294b 0%,#0d1220 62%,#070910 100%); border-color:rgba(99,102,241,.55); padding:10px; }
+    .nfc-back-frame { position:relative; width:100%; height:100%; border-radius:11px; border:1.5px solid rgba(34,211,238,.32); display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:12px 8px; background:radial-gradient(circle at 50% 50%,rgba(99,102,241,.18) 0%,transparent 65%); }
+    .nfc-back-wordmark { font-size:.74rem; font-weight:900; letter-spacing:.22em; color:rgba(226,232,240,.88); }
+    .nfc-back-wordmark.inverted { transform:rotate(180deg); }
+    .nfc-back-emblem { position:relative; width:104px; height:104px; display:grid; place-items:center; }
+    .nfc-back-ring { position:absolute; border-radius:50%; }
+    .nfc-back-ring.ring-outer { inset:0; border:2px dashed rgba(34,211,238,.45); }
+    .nfc-back-ring.ring-mid { inset:9px; border:2px solid rgba(99,102,241,.65); background:radial-gradient(circle,rgba(99,102,241,.28) 0%,rgba(11,14,20,.9) 75%); }
+    .nfc-back-core { position:relative; z-index:2; width:68px; height:68px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--accent)); padding:2px; display:flex; align-items:center; justify-content:center; }
+    .nfc-back-core-inner { width:100%; height:100%; border-radius:50%; background:#0b0f1a; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+    .nfc-back-logo { font-size:1.15rem; font-weight:900; color:#67e8f9; line-height:1; }
+    .nfc-back-signal { font-size:.5rem; font-weight:800; color:#67e8f9; }
+    .nfc-back-tag { font-family:ui-monospace,monospace; font-size:.58rem; font-weight:700; color:#94a3b8; background:rgba(11,14,20,.72); border:1px solid rgba(255,255,255,.12); padding:3px 8px; border-radius:999px; }
+    @media print {
+      body { background:#fff; color:#000; padding:8px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      .btn-print { display:none; }
+      .pack-grid { grid-template-columns:1fr 1fr; gap:12px; }
+      .pack-pair { border:1px solid #cbd5e1; background:#fff; }
+      .pack-pair-head span, .pack-pair-head a { color:#334155; }
+    }
+  </style>
+</head>
+<body>
+  <main class="pack-grid">${cardsMarkup}</main>
+</body>
+</html>`;
+}
+
+function downloadBlobFile(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+$("btnCardPack")?.addEventListener("click", openCardPackModal);
+$("btnExportCardPackSettings")?.addEventListener("click", openCardPackModal);
+$("packScope")?.addEventListener("change", updateCardPackPreview);
+$("packCustomList")?.addEventListener("input", updateCardPackPreview);
+
+$("btnDownloadPackHtml")?.addEventListener("click", () => {
+  const list = getCardPackGamesList();
+  if (!list.length) return showToast(t("orderNoGames"));
+  downloadBlobFile("GameDeck_Tarjetas_Frente_Reverso.html", buildCardPackHtml(list), "text/html;charset=utf-8");
+  showToast(t("packDownloaded"));
+});
+
+$("btnDownloadPackJson")?.addEventListener("click", () => {
+  const list = getCardPackGamesList();
+  if (!list.length) return showToast(t("orderNoGames"));
+  const baseUrl = `${window.location.origin}${window.location.pathname}`;
+  const payload = {
+    generatedAt: new Date().toISOString(),
+    count: list.length,
+    backDesign: "GAMEDECK · PHYGITAL · NTAG215",
+    cards: list.map((g) => ({
+      id: g.id,
+      nombre: g.nombre,
+      consola: g.consola,
+      propietario: g.propietario,
+      duracionHrs: g.duracionHrs,
+      completadoPct: g.completadoPct,
+      estatus: g.estatus,
+      frameClass: getNfcFrameClass(g.consola),
+      imagenUrl: g.imagenUrl || "",
+      nfcUrl: `${baseUrl}?id=${g.id}`,
+    })),
+  };
+  downloadBlobFile("GameDeck_Tarjetas_Lista.json", JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+  showToast(t("packDownloaded"));
+});
+
+$("btnSharePack")?.addEventListener("click", async () => {
+  const list = getCardPackGamesList();
+  if (!list.length) return showToast(t("orderNoGames"));
+  const htmlContent = buildCardPackHtml(list);
+  const jsonContent = JSON.stringify(list.map((g) => ({ id: g.id, nombre: g.nombre, consola: g.consola, imagenUrl: g.imagenUrl || "" })), null, 2);
+  const htmlFile = new File([htmlContent], "GameDeck_Tarjetas_Frente_Reverso.html", { type: "text/html" });
+  const jsonFile = new File([jsonContent], "GameDeck_Tarjetas_Lista.json", { type: "application/json" });
+
+  if (navigator.share && navigator.canShare && navigator.canShare({ files: [htmlFile] })) {
+    try {
+      await navigator.share({
+        title: t("packMailSubject"),
+        text: `MyGameDeck · ${list.length} ${t("gamesLabel")}`,
+        files: [htmlFile, jsonFile],
+      });
+      showToast(t("packShared"));
+      return;
+    } catch (err) {
+      if (err?.name === "AbortError") return;
+    }
+  }
+
+  downloadBlobFile("GameDeck_Tarjetas_Frente_Reverso.html", htmlContent, "text/html;charset=utf-8");
+  const email = ($("packEmail")?.value || "").trim();
+  const body = $("packSummaryBox")?.value || "";
+  const mailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(t("packMailSubject"))}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailto;
+  showToast(t("packDownloaded"));
 });
 
 $("langSelect")?.addEventListener("change", (e) => {

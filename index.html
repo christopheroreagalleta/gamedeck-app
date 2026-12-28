@@ -34,7 +34,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <link rel="stylesheet" href="styles.css?v=20261201o" />
+  <link rel="stylesheet" href="styles.css?v=20261228a" />
 </head>
 <body>
   <div class="app-shell">
@@ -313,6 +313,7 @@
               </button>
               <button type="button" id="btnFlipAllCards" class="btn btn-ghost btn-sm hidden" data-i18n="flipAllBtn" title="Girar todas las cartas en 3D">🪙 Voltear</button>
               <button type="button" id="btnToggleNfcView" class="btn btn-accent btn-sm">🪪 Vista Tarjeta NFC</button>
+              <button type="button" id="btnCardPack" class="btn btn-ghost btn-sm" data-i18n="btnCardPack">📦 Exportar diseños</button>
               <button type="button" id="btnOrderDeck" class="btn btn-ghost btn-sm" data-i18n="btnOrderDeck">🖨️ Solicitar tarjetas</button>
             </div>
           </div>
@@ -484,6 +485,7 @@
           <h3 data-i18n="backupTitle">Respaldo y Exportación</h3>
           <div class="form-actions">
             <button type="button" id="btnExportCsv" class="btn btn-ghost" data-i18n="btnExportCsv">⬇ Descargar CSV (Juegos)</button>
+            <button type="button" id="btnExportCardPackSettings" class="btn btn-ghost" data-i18n="btnCardPack">📦 Exportar diseños</button>
             <button type="button" id="btnResetLocal" class="btn btn-danger-ghost" data-i18n="btnResetLocal">Limpiar caché local</button>
           </div>
         </div>
@@ -894,11 +896,67 @@
     </div>
   </div>
 
+  <!-- MODAL: EXPORTAR / ENVIAR LISTA DE ARCHIVOS (FRENTE Y REVERSO) -->
+  <div id="cardPackModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="cardPackModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 style="margin:0;" data-i18n="packTitle">📦 Exportar / Enviar Diseños (Frente y Reverso)</h2>
+          <p class="muted" style="margin-top:4px;" data-i18n="packSub">Genera un archivo HTML imprimible con el frente y reverso de cada tarjeta NFC, o envíate la lista.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close="cardPackModal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="form-stack">
+        <label>
+          <span data-i18n="packScopeLabel">¿Qué juegos incluir?</span>
+          <select id="packScope">
+            <option value="ALL" data-i18n="orderScopeAll">Todo mi Deck</option>
+            <option value="FILTERED" data-i18n="orderScopeFiltered">Solo el filtro actual de Biblioteca</option>
+            <option value="CUSTOM" data-i18n="packScopeCustom">Lista personalizada (IDs o nombres)</option>
+          </select>
+        </label>
+
+        <label id="packCustomWrap" class="hidden">
+          <span data-i18n="packCustomLabel">Pega IDs (J-033) o nombres de juegos (uno por línea o separados por coma)</span>
+          <textarea id="packCustomList" class="order-summary-box" rows="4" data-i18n-placeholder="packCustomPh" placeholder="J-033, J-203&#10;Halo Infinite&#10;Starfield"></textarea>
+        </label>
+
+        <label>
+          <span data-i18n="packEmailLabel">Correo destino (opcional, para enviarlo por email)</span>
+          <input type="email" id="packEmail" placeholder="tu@correo.com" />
+        </label>
+
+        <label>
+          <span data-i18n="packFitLabel">Ajuste de portada</span>
+          <select id="packImageFit">
+            <option value="cover" selected data-i18n="packFitCover">Cubrir sin deformar (cover)</option>
+            <option value="contain" data-i18n="packFitContain">Contenida completa (contain)</option>
+            <option value="fill" data-i18n="packFitFill">Estirar al cuadro (fill)</option>
+          </select>
+        </label>
+
+        <label>
+          <span data-i18n="packPreviewLabel">Juegos incluidos</span>
+          <textarea id="packSummaryBox" class="order-summary-box" rows="5" readonly></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="button" id="btnDownloadPackHtml" class="btn btn-primary" data-i18n="packBtnHtml">⬇ HTML Frente y Reverso</button>
+          <button type="button" id="btnDownloadPackJson" class="btn btn-ghost" data-i18n="packBtnJson">⬇ JSON</button>
+          <button type="button" id="btnSharePack" class="btn btn-accent" data-i18n="packBtnShare">📤 Enviar / Compartir</button>
+          <button type="button" class="btn btn-ghost" data-close="cardPackModal" data-i18n="btnCancel">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <datalist id="playersList"></datalist>
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="qrcode.js?v=20261201o"></script>
-  <script src="app.js?v=20261201o"></script>
+  <script src="qrcode.js?v=20261228a"></script>
+  <script src="app.js?v=20261228a"></script>
 </body>
 </html>
